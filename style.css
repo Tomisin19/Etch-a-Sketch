@@ -1,3 +1,4 @@
+
 .container{
     display: flex;
     justify-content: center;
@@ -8,8 +9,8 @@
 
 #grid{
     width: 960px; 
-  height: 960px;
-    border: 1px solid black;
+    height: 960px;
+    border: 5px solid #344e41;
     display: flex;
     flex-wrap: wrap;
 }
@@ -26,4 +27,47 @@
     padding: 10px 15px;
     border: none;
     cursor: pointer;
+}
+h1{
+    background-color: #344e41;
+    padding: 10px 400px;
+    color: #e76f51;
+    border-radius: 5px;
+}
+
+.row{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+}
+
+input{
+    width: 50px;
+    border-radius: 10px;
+    border: none;
+    background-color: #e8e6e6;
+    padding: 10px 15px;
+}
+
+#clearBtn{
+    border-radius: 10px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    
+   
+}
+
+#eraseBtn, #favcolor, #rgb, #increaseShd, #decreaseShd{
+    border-radius: 10px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+   
+}
+
+button.active{
+    background-color: #e76f51;
+    color: white;
 }

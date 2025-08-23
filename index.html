@@ -9,7 +9,19 @@
 <body>
     <div class="container">
         <h1>Etch-a-Sketch</h1>
-        <button id="btn">Enter Grid Size</button>
+        <div class="row">
+            <p>Grid Size: <input type="text" id="grdSize"></p>
+            <button id="btn">Enter Grid Size</button>
+            <!-- <label for="favcolor">Select your favorite color:</label> -->
+            <input type="color" id="favcolor" value="#000000">
+            <button id="rgb">RGB Mode</button>
+            <button id="increaseShd">Increase Shade</button>
+            <button id="decreaseShd">Decrease Shade</button>
+            <button id="eraseBtn">Erase</button>
+            
+            <button id="clearBtn">Clear Grid</button>
+        </div>
+        
         <div id="grid"></div>
     </div>
 

@@ -2,6 +2,22 @@ const gridContainer = document.getElementById("grid");
 
 const btnGridSize = document.getElementById("btn");
 const gridWidth = 960;
+const colorPicker = document.getElementById("favcolor");
+
+const increaseShd = document.getElementById("increaseShd");
+const decreaseShd = document.getElementById("decreaseShd");
+let increase = false;
+let decrease = false;
+
+increaseShd.addEventListener("click", () => {
+  increase = !increase;
+  increaseShd.classList.toggle("active");
+});
+
+decreaseShd.addEventListener("click", () => {
+  decrease = !decrease;
+  decreaseShd.classList.toggle("active");
+});
 
 function createGrid(gridSize) {
   gridContainer.innerHTML = "";
@@ -16,19 +32,68 @@ function createGrid(gridSize) {
     gridContainer.appendChild(square);
 
     square.addEventListener("mouseover", function () {
-      square.style.backgroundColor = "black";
+      if (eraseMode) {
+        square.style.backgroundColor = "white";
+      } else if (rgbMode) {
+        const randomColor = Math.floor(Math.random() * rgbArr.length);
+        const rgbColor = rgbArr[randomColor];
+        square.style.backgroundColor = rgbColor;
+      } else if (increase) {
+        square.style.opacity += 0.2;
+      } else if (decrease) {
+        square.style.opacity -= 0.2;
+      } else {
+        square.style.backgroundColor = colorPicker.value;
+        square.style.border = "none";
+      }
     });
   }
 }
 
-btnGridSize.addEventListener("click", () => {
-  let gridSize = parseInt(prompt("How many squares per side?"), 10);
+const eraseBtn = document.getElementById("eraseBtn");
+let eraseMode = false;
 
-  if (!isNaN(gridSize) && gridSize > 0) {
+eraseBtn.addEventListener("click", () => {
+  eraseMode = !eraseMode;
+  eraseBtn.classList.toggle("active");
+});
+
+const input = document.getElementById("grdSize");
+
+btnGridSize.addEventListener("click", () => {
+  const gridSize = input.value;
+
+  if (gridSize > 0 && gridSize <= 100) {
     createGrid(gridSize);
-  } else if (gridSize > 100) {
-    alert("Please keep your grize size less than or equal to 100 squares");
   } else {
-    alert("Please enter a valid number!");
+    alert("Please enter a grid size between 0 and 100!");
   }
+});
+
+const clearBtn = document.getElementById("clearBtn");
+
+clearBtn.addEventListener("click", () => {
+  reset();
+});
+
+function reset() {
+  gridContainer.innerHTML = "";
+}
+
+const rgbBtn = document.getElementById("rgb");
+let rgbMode = false;
+
+const rgbArr = [
+  "#FF0000",
+  "#FFA500",
+  "#FFFF00",
+  "#008000",
+  "#0000FF",
+  "#4B0082",
+  "#EE82EE",
+];
+
+rgbBtn.addEventListener("click", () => {
+  rgbMode = !rgbMode;
+  rgbBtn.classList.toggle("active");
 });
